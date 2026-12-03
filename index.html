@@ -539,7 +539,12 @@
         verdictDetail.textContent = "";
         goNext.hidden = true;
         choicesBox.innerHTML = "";
-        q.choices.forEach(function (choice, idx) {
+        var shuffled = q.choices.slice();
+        for (var si = shuffled.length - 1; si > 0; si--) {
+          var sj = Math.floor(Math.random() * (si + 1));
+          var stmp = shuffled[si]; shuffled[si] = shuffled[sj]; shuffled[sj] = stmp;
+        }
+        shuffled.forEach(function (choice, idx) {
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "choice";
